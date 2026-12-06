@@ -74,5 +74,5 @@ function yourwish(){
 }
 
 document.getElementById("restart").addEventListener("click", function () {
-  window.location.href = "../homepage/index.html";
+  window.location.href = "../index.html";
 });
