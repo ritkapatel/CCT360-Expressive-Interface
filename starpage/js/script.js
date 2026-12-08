@@ -76,3 +76,47 @@ function yourwish(){
 document.getElementById("restart").addEventListener("click", function () {
   window.location.href = "../index.html";
 });
+
+window.onload = function () {
+  var clicks = 0;
+  var lastClick = [0, 0];
+
+  var canvas = document.getElementById("constellationcanvas");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  var ctx = canvas.getContext("2d");
+
+  var stars = document.querySelectorAll(".star");
+  for (var i = 0; i < stars.length; i++) {
+    stars[i].addEventListener("click", draw, false);
+  }
+
+  function draw(e) {
+    x = getClick(e)[0];
+    y = getClick(e)[1];
+
+    if (clicks !=0){
+      ctx.beginPath();
+      ctx.moveTo(lastClick[0], lastClick[1]);
+      ctx.lineTo(x, y);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    clicks++;
+    lastClick = [x, y];
+  }
+  function getClick(e) {
+    var x,y;
+    if (e.pageX != undefined && e.pageY != undefined) {
+      x = e.pageX;
+      y = e.pageY;
+    } else {
+      x = e.clientX + document.body.scrollLeft + document.documentElement.scrollLeft;
+      y = e.clientY + document.body.scrollTop + document.documentElement.scrollTop;
+    }
+    return [x, y];
+  }
+}
